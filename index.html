@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>佛典文庫 · 導覽｜專題文庫</title>
+<style>
+:root{
+  --bg:#FAF7F2; --paper:#FFFFFF; --paper-2:#FFFDF9;
+  --ink:#241F1A; --ink-2:#5C5349; --ink-3:#8A7F72;
+  --red:#8E2B2B; --red-soft:#A8352E; --gold:#B08D4F; --gold-l:#D8C08A;
+  --green:#356B57; --line:#E4DDD2; --line-2:#EFEAE1;
+  --shadow:0 10px 30px -18px rgba(80,60,30,.38);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:92px;}
+body{
+  margin:0;background-color:var(--bg);
+  background-image:radial-gradient(circle at 1px 1px,rgba(176,141,79,.09) 1px,transparent 0);
+  background-size:24px 24px;color:var(--ink);line-height:1.75;
+  font-family:-apple-system,"PingFang TC","Hiragino Sans GB","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.serif,.brand h1,.ly-no,.card h3,.path h4,section h2{font-family:"Songti TC","Songti SC","Noto Serif TC",serif;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+/* ---------- 頁首 ---------- */
+header{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:linear-gradient(160deg,#FFFDF9 0%,#FBF5EA 55%,#F7EFE2 100%);}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,var(--red),var(--gold),var(--red));}
+header::after{content:"藏";position:absolute;right:-10px;top:-70px;font-size:290px;
+  font-family:"Songti TC",serif;color:rgba(142,43,43,.035);line-height:1;pointer-events:none;}
+.hd{padding:52px 0 30px;position:relative;z-index:1;}
+.brand{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;}
+.brand h1{margin:0;font-size:34px;font-weight:600;letter-spacing:.22em;text-indent:.22em;}
+.brand .en{font-size:11.5px;letter-spacing:.16em;color:var(--ink-3);padding-bottom:7px;text-transform:uppercase;}
+.lead{margin:14px 0 0;max-width:620px;font-size:14px;color:var(--ink-2);line-height:1.9;letter-spacing:.03em;}
+.lead b{color:var(--red);font-weight:600;}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:0;margin:26px 0 0;padding:0;border:1px solid var(--line);
+  background:rgba(255,255,255,.7);border-radius:3px;width:fit-content;}
+.stats li{padding:12px 26px;border-right:1px solid var(--line);}
+.stats li:last-child{border-right:none;}
+.stats b{display:block;font-family:"Songti TC",serif;font-size:24px;color:var(--red);line-height:1.2;}
+.stats span{font-size:11px;letter-spacing:.14em;color:var(--ink-3);}
+
+/* ---------- 導覽 ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,253,249,.96);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+.nv{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:9px 16px;overflow-x:auto;scrollbar-width:none;}
+.nv::-webkit-scrollbar{display:none;}
+.nv a{flex:0 0 auto;padding:7px 12px;font-size:12.5px;letter-spacing:.08em;color:var(--ink-2);
+  text-decoration:none;border-radius:2px;white-space:nowrap;}
+.nv a:hover{background:#F5EFE5;color:var(--red);}
+.nv .sp{flex:1 1 auto;min-width:8px;}
+.search{position:relative;flex:0 0 236px;display:flex;align-items:center;}
+.search input{width:100%;padding:8px 30px 8px 12px;font-size:12.5px;font-family:inherit;
+  border:1px solid var(--line);border-radius:2px;background:var(--paper);color:var(--ink);outline:none;}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,79,.10);}
+.search .si{position:absolute;right:9px;font-size:10px;color:var(--ink-3);border:1px solid var(--line);
+  border-radius:2px;padding:0 4px;line-height:16px;pointer-events:none;}
+
+/* ---------- 通用區塊 ---------- */
+section{padding:44px 0 6px;}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.sh .n{font-family:"Songti TC",serif;color:var(--gold);font-size:15px;}
+section h2{margin:0;font-size:19px;font-weight:600;letter-spacing:.16em;}
+.sh .hint{font-size:11.5px;color:var(--ink-3);letter-spacing:.05em;margin-left:auto;text-align:right;}
+
+/* ---------- 閱讀路徑 ---------- */
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;}
+.path{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);
+  border-radius:3px;padding:20px 22px;transition:.2s;}
+.path:nth-child(1){border-top-color:var(--red);}
+.path:nth-child(2){border-top-color:var(--green);}
+.path:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+.path .kicker{font-size:10.5px;letter-spacing:.2em;color:var(--ink-3);}
+.path h4{margin:6px 0 7px;font-size:17px;font-weight:600;letter-spacing:.08em;}
+.path p{margin:0 0 13px;font-size:12px;color:var(--ink-2);line-height:1.8;}
+.path ol{margin:0;padding-left:18px;}
+.path li{font-size:12.5px;margin:5px 0;}
+.path li a{color:var(--ink-2);text-decoration:none;border-bottom:1px dashed var(--gold-l);}
+.path li a:hover{color:var(--red);border-bottom-color:var(--red);}
+.path .tail{margin-top:12px;font-size:11px;color:var(--ink-3);}
+
+/* ---------- 層 ---------- */
+.layer{margin-bottom:34px;scroll-margin-top:88px;}
+.ly-h{display:flex;align-items:center;gap:14px;padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:16px;}
+.ly-no{font-size:30px;color:var(--gold-l);line-height:1;min-width:34px;}
+.ly-t strong{display:block;font-size:16px;letter-spacing:.14em;font-weight:600;}
+.ly-t span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px;letter-spacing:.03em;}
+.ly-n{margin-left:auto;font-size:11px;color:var(--ink-3);letter-spacing:.1em;white-space:nowrap;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:13px;}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:3px;
+  padding:16px 18px 15px;transition:.2s;display:flex;flex-direction:column;min-height:168px;}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold-l);}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;background:var(--gold-l);}
+.card[data-form="底座"]::before{background:var(--red);}
+.card[data-form="文獻"]::before{background:var(--gold);}
+.card[data-form="譯注"]::before{background:var(--gold-l);}
+.card[data-form="實踐"]::before{background:var(--green);}
+.card[data-form="方法"]::before{background:var(--red);}
+.card[data-form="對讀"]::before{background:#A79C8E;}
+.card[data-form="彙編"]::before{background:repeating-linear-gradient(180deg,var(--gold) 0 4px,transparent 4px 8px);}
+.card.pending{background:repeating-linear-gradient(135deg,#FFFDF9,#FFFDF9 10px,rgba(176,141,79,.04) 10px,rgba(176,141,79,.04) 20px);border-style:dashed;}
+.card.pending::before{background:repeating-linear-gradient(180deg,var(--ink-3) 0 4px,transparent 4px 8px);}
+.c-top{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.c-seq{font-family:"Songti TC",serif;color:var(--gold);font-size:12px;}
+.c-tag{font-size:10px;letter-spacing:.1em;padding:1px 7px;border:1px solid var(--line-2);
+  border-radius:2px;color:var(--ink-3);background:var(--paper-2);}
+.c-tag.st{color:#8A6508;border-color:rgba(184,134,11,.35);background:rgba(184,134,11,.08);}
+.card h3{margin:0 0 7px;font-size:16px;font-weight:600;letter-spacing:.04em;line-height:1.5;padding-right:20px;}
+.card p{margin:0 0 12px;font-size:12px;line-height:1.8;color:var(--ink-2);flex:1;}
+.c-foot{display:flex;align-items:center;gap:10px;padding-top:9px;border-top:1px solid var(--line-2);}
+.c-scale{font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;flex:1;line-height:1.5;}
+.c-open{font-size:11px;letter-spacing:.08em;color:var(--red);text-decoration:none;
+  border:1px solid var(--line);padding:4px 10px;border-radius:2px;white-space:nowrap;transition:.18s;}
+.c-open:hover{background:var(--red);border-color:var(--red);color:#FFF9F2;}
+.card.pending .c-open{color:var(--ink-3);pointer-events:none;opacity:.6;}
+.card .ext-corner{position:absolute;right:14px;top:15px;font-size:13px;color:var(--gold-l);}
+.card:hover .ext-corner{color:var(--red);}
+
+.no-result{padding:36px;text-align:center;color:var(--ink-3);font-size:13px;
+  background:var(--paper);border:1px dashed var(--line);border-radius:3px;}
+
+/* ---------- 頁尾 ---------- */
+footer{margin-top:46px;padding:26px 0 44px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,transparent,#FBF6ED);}
+footer .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}
+footer h5{margin:0 0 8px;font-size:12px;letter-spacing:.14em;color:var(--ink-2);}
+footer p{margin:0;font-size:11.5px;line-height:1.9;color:var(--ink-3);}
+footer .sig{margin-top:22px;padding-top:14px;border-top:1px solid var(--line-2);
+  font-size:11px;letter-spacing:.08em;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+@media(max-width:640px){
+  .wrap{padding:0 15px;} .hd{padding:36px 0 24px;}
+  .brand h1{font-size:26px;letter-spacing:.14em;text-indent:.14em;}
+  .stats li{padding:10px 16px;} .stats b{font-size:20px;}
+  .search{flex:1 1 100%;margin-top:6px;}
+  .sh .hint{display:none;} section{padding:34px 0 4px;}
+  .grid{grid-template-columns:1fr;}
+}
+@media print{
+  nav,.search{display:none;} body{background:#fff;}
+  .card{break-inside:avoid;box-shadow:none;} header::after{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div class="brand">
+      <h1>佛典文庫</h1>
+      <span class="en">A Reader's Map to the Buddhist Canon</span>
+    </div>
+    <p class="lead">從一部經、一位祖師，到整套大藏。<b>七層架構、二十五個專題文庫</b>，依源流與讀法排列。
+      想查經、想讀史、想找一門具體的修行方法，都能在這裡找到入口——點開即讀。</p>
+    <ul class="stats">
+      <li><b id="stat-total">25</b><span>專題文庫</span></li>
+      <li><b id="stat-layers">7</b><span>層架構</span></li>
+      <li><b id="stat-online">24</b><span>處可線上閱讀</span></li>
+    </ul>
+  </div>
+</header>
+
+<nav>
+  <div class="nv" id="nv">
+    <a href="#paths">如何開始</a>
+    <a href="#L1">總藏</a><a href="#L2">歷史</a><a href="#L3">專經</a>
+    <a href="#L4">實踐</a><a href="#L5">方法</a><a href="#L6">人物</a><a href="#L7">對讀</a>
+    <span class="sp"></span>
+    <label class="search">
+      <input id="q" type="search" placeholder="搜尋文庫、經典、人物…" autocomplete="off" aria-label="搜尋文庫">
+      <span class="si">/</span>
+    </label>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section id="paths">
+    <div class="sh"><span class="n">壹</span><h2>如何開始</h2>
+      <span class="hint">三條常見讀法 · 點書名直接前往</span></div>
+    <div class="paths">
+      <div class="path">
+        <div class="kicker">01 · FOR BEGINNERS</div>
+        <h4>先有地圖，再讀經典</h4>
+        <p>不急著啃大部頭。先知道佛教典籍的來龍去脈，再挑一部相應的經入手。</p>
+        <ol>
+          <li><a data-go="01-tripitaka" href="#">漢文大藏經 — 先學會查</a></li>
+          <li><a data-go="03-history" href="#">佛教歷史與典籍 — 建立軸線</a></li>
+          <li><a data-go="20-xiuxing" href="#">修行必背經典 — 誦讀入門</a></li>
+          <li><a data-go="05-jingtu" href="#">淨土五經一論 — 一部經讀透</a></li>
+        </ol>
+        <div class="tail">適合：第一次接觸佛典的人</div>
+      </div>
+      <div class="path">
+        <div class="kicker">02 · DEEP STUDY</div>
+        <h4>循義理，一部深究</h4>
+        <p>從唯識、瑜伽行到寶性、解深密，按原典、白話、研究三件套逐層深入。</p>
+        <ol>
+          <li><a data-go="06-yogacara" href="#">瑜伽師地論 — 百卷大論</a></li>
+          <li><a data-go="07-chengweishi" href="#">成唯識論 — 原文對譯</a></li>
+          <li><a data-go="08-sandhinirmocana" href="#">解深密經 — 境行果</a></li>
+          <li><a data-go="09-visuddhimagga" href="#">清淨道論 — 詳讀本</a></li>
+        </ol>
+        <div class="tail">適合：已有基礎、想系統研讀的人</div>
+      </div>
+      <div class="path">
+        <div class="kicker">03 · METHOD &amp; PERSON</div>
+        <h4>換個角度：方法與人</h4>
+        <p>用語料與對讀的方法看經典，或順著譯師、祖師的生平理解法脈如何流傳。</p>
+        <ol>
+          <li><a data-go="13-lin" href="#">林崇安語料庫 — 漢巴對讀</a></li>
+          <li><a data-go="12-bcaits" href="#">BCAITS — 三典對照</a></li>
+          <li><a data-go="23-kumarajiva" href="#">鳩摩羅什 — 譯經帝網</a></li>
+          <li><a data-go="25-research-portal" href="#">主題研究文庫 — 高僧圖譜</a></li>
+        </ol>
+        <div class="tail">適合：喜歡考據、方法與思想史的人</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="layers"></div>
+  <div id="empty" class="no-result" style="display:none">沒有找到相符的文庫，試試別的關鍵字。</div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <h5>關於這個導覽</h5>
+        <p>依「七層架構」排列：底座是查經中樞，其上依次為歷史、專經、實踐、方法、人物，最後是對讀參照。
+          層內大致按年代排序，同年代再依體例調序。各文庫的規模依其性質統計，口徑不同，僅供認識，不宜直接互比。</p>
+      </div>
+      <div>
+        <h5>關於連結</h5>
+        <p>書名旁的「前往 ↗」會在新分頁開啟對應文庫。部分文庫由外部平台託管；標示「更新中／核對中／編纂中／籌備中」者，
+          內容仍在整理，但已有連結的皆可直接閱讀。</p>
+      </div>
+      <div>
+        <h5>關於資料</h5>
+        <p>本頁為單檔離線頁面，不載入任何外部資源；文庫清單與管理制度另見運維台。
+          分享碼僅用於開啟對應文庫，請勿轉作站與站之間的互鏈。</p>
+      </div>
+    </div>
+    <div class="sig">
+      <span>佛典文庫 · 導覽　七層架構 / 二十五專題文庫</span>
+      <span id="upd">資料更新 —</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ 資料：由 sites.csv 25 站整理，文案改寫為讀者視角 ============ */
+const DATA=[
+ {seq:1,slug:'01-tripitaka',name:'漢文大藏經 CBETA × FoJin 跨藏',layer:1,form:'底座',
+  intro:'以 CBETA 與 FoJin 跨藏語料為底，全文可逐字檢索、URN 核驗，附七十四萬條名相辭典。想查一部經、一個詞，從這裡開始。',
+  scale:'4303 部 · 17870 卷 · 1.89 億字',url:'https://han-tripitaka-crosscanon.app.workbuddy.host/?sharecode=4I3D6562YW'},
+
+ {seq:2,slug:'02-fufazang',name:'付法藏因緣傳 · 立體研讀',layer:2,form:'文獻',
+  intro:'元魏吉迦夜共曇曜譯，六卷。以師徒相承的人物串起法脈——讀的是「人」，見的是「法」。',
+  scale:'六卷 · 約五世紀',url:'https://fufazang-chronicle.app.workbuddy.host/?sharecode=BSOBRRGXJG'},
+ {seq:3,slug:'03-history',name:'佛教歷史與典籍 · 系統深入學習',layer:2,form:'譯注',
+  intro:'九大模塊、三條軌道，循歷史軸線讀原典；附二十七部授課講義、一百三十一條三語術語與五期年表。',
+  scale:'9 模塊 · 39 段原典 · 46 萬字',url:'https://buddhist-history-canon.app.workbuddy.host/?sharecode=2ABWEYCTNO'},
+
+ {seq:4,slug:'04-chan-shu',name:'漢晉禪數九經',layer:3,form:'譯注',
+  intro:'聚焦二至五世紀的禪法源流，九部經典逐部解讀，看中國早期禪法三百年如何展開。',
+  scale:'九經 · 二至五世紀',url:'https://chan-shu-five-sutras.app.workbuddy.host/?sharecode=3BJTPKKP6R'},
+ {seq:5,slug:'05-jingtu',name:'淨土五經一論',layer:3,form:'譯注',
+  intro:'以願、行、觀、門、心、歸六部為綱，淨土核心典籍的系統導讀。',
+  scale:'六部 · 二四九至七九八年',url:'https://jingtu-wenku.app.workbuddy.host/?sharecode=TOKT6S3XKT'},
+ {seq:6,slug:'06-yogacara',name:'《瑜伽師地論》研究專題',layer:3,form:'譯注',
+  intro:'百卷大論的白話全譯與兩千餘條科判，四百九十九個名相可反向檢索，單檔即可離線閱讀。',
+  scale:'100 卷 · 白話 98.2 萬字',url:'https://yogacara-yuqishidi.app.workbuddy.host/?sharecode=BFBOXMYCDE'},
+ {seq:7,slug:'07-chengweishi',name:'成唯識論',layer:3,form:'譯注',
+  intro:'原文與白話逐段對應，深入唯識義理。漢梵對照全文仍在整理中，站點持續更新。',
+  scale:'10 卷 · 原文 2307 段',st:'更新中',url:'https://chengweishilun.app.workbuddy.host/?sharecode=R5ZZOEWNS3'},
+ {seq:8,slug:'08-sandhinirmocana',name:'解深密經 · 全書',layer:3,form:'譯注',
+  intro:'八品全文，以境、行、果三段科判統攝，唐玄奘譯（CBETA T0676）。',
+  scale:'8 品 · 38,687 字 · 392 頁',url:'https://sandhinirmocana.app.workbuddy.host/?sharecode=LA2DZ3PDDB'},
+ {seq:9,slug:'09-visuddhimagga',name:'清淨道論 · 全書',layer:3,form:'文獻',
+  intro:'覺音造、葉均譯。序論加二十三品，附一千五百餘條註釋；另有詳讀本，把名相還原成可以做的練習。',
+  scale:'序論＋23 品 · 39.8 萬字',url:'https://visuddhimagga.app.workbuddy.host/?sharecode=DW6LQSNGRY'},
+ {seq:24,slug:'pureland-library',name:'漢文大藏經 · 淨土宗部文獻系統庫',layer:3,form:'文獻',
+  intro:'淨土宗部文獻的總庫，與「淨土五經一論」互為總庫與選本；收錄篇目規模仍在核對。',
+  scale:'篇目規模待核',st:'核對中',url:'https://pureland-library.app.workbuddy.host/?sharecode=4FCFIQSQOB'},
+
+ {seq:10,slug:'10-vipassana',name:'內觀禪修研究文庫',layer:4,form:'實踐',
+  intro:'葛印卡十日內觀課程 D1–D11 開示二百五十九段，上溯巴利原典與《中阿含》相應經典。',
+  scale:'D1–D11 · 259 段開示',url:'https://vipassana-library.app.workbuddy.host/?sharecode=SWWVO7NYLM'},
+ {seq:11,slug:'11-dipa-ma',name:'蒂帕嬤 · 生命與傳承',layer:4,form:'實踐',
+  intro:'一位現代佛教導師的生命與教法。三部十三章，看她如何把覺悟當作人生唯一的目的。',
+  scale:'三部十三章 · 1911–1989',url:'https://dipa-ma-reader.app.workbuddy.host/?sharecode=DE5JPNZY2U'},
+
+ {seq:12,slug:'12-bcaits',name:'BCAITS 五輪研讀 · scholarly 輪',layer:5,form:'方法',
+  intro:'以十個主題、一百六十四個主幹點與一百四十四個爭點，橫向對讀《清淨道論》《解脫道論》《瑜伽師地論》。',
+  scale:'10 主題 · 164 主幹點',url:'https://bcaits-five-wheel-study.app.workbuddy.host/?sharecode=OMAFY34SXQ'},
+ {seq:13,slug:'13-lin',name:'林崇安佛教研究語料庫',layer:5,form:'方法',
+  intro:'九百三十四檔、一千六百八十九萬字的研究語料，附漢巴平行句對一千零八十組。',
+  scale:'934 檔 · 1689 萬字',url:'https://lin-buddhist-corpus.app.workbuddy.host/?sharecode=NLK3QS2FCP'},
+ {seq:25,slug:'25-research-portal',name:'大藏經主題研究文庫 · 開悟／高僧／念佛',layer:5,form:'方法',
+  intro:'三份主題成果：開悟相關人物事件、歷代高僧傳互動圖譜（九十六節點）、念佛系統立體框架。',
+  scale:'三報告冊 · 96 節點圖譜',url:'https://pzfv3hxr.qwenwork.host/'},
+
+ {seq:14,slug:'14-huayan',name:'華嚴祖師全集 · AI 輔助專題',layer:6,form:'譯注',
+  intro:'五祖四十七篇、澄觀一百四十四篇，加三個專題，呈現五至九世紀華嚴法脈的映照。',
+  scale:'五祖 47 篇 · 澄觀 144 篇',url:'https://chengguan-portal.app.workbuddy.host/?sharecode=T62M5VD25M'},
+ {seq:15,slug:'15-taixu',name:'太虛大師佛學思想專編叢刊',layer:6,form:'譯注',
+  intro:'七編三十五冊、四百餘篇、逾五十萬字；以三宗、四補冊、三條讀法進入太虛大師的思想世界。',
+  scale:'7 編 35 冊 · 逾 50 萬字',url:'https://taixu-compilations.app.workbuddy.host/?sharecode=2EFPVCKQ6M'},
+ {seq:16,slug:'16-kukai',name:'空海弘法大師文獻研究系列',layer:6,form:'譯注',
+  intro:'五層十九種文獻，引文分「已核／傳承／推論」三級標記，便於追溯真偽。',
+  scale:'五層十九種 · 774–835',url:'https://kukai-series.app.workbuddy.host/?sharecode=HPIMDM4K27'},
+ {seq:17,slug:'17-liang',name:'梁乃崇教授佛學思想研究',layer:6,form:'譯注',
+  intro:'RFS、RFT、RFE 三系列共一百零三篇、一百一十九萬字，逐篇研讀其「能知」思想。',
+  scale:'103 篇 · 119 萬字',url:'https://liang-naichong-foxue.app.workbuddy.host/?sharecode=N2RSEZ4XGM'},
+ {seq:18,slug:'18-tulku-urgyen',name:'祖古烏金仁波切文獻譯叢',layer:6,form:'譯注',
+  intro:'二十五部譯本、一百五十一萬漢字，藏傳大師文獻的系統漢譯。',
+  scale:'25 譯本 · 151.8 萬字',url:'https://tulku-urgyen-translations.app.workbuddy.host/?sharecode=YU3X7LD67U'},
+ {seq:19,slug:'23-kumarajiva',name:'鳩摩羅什譯經帝網全景',layer:6,form:'譯注',
+  intro:'五十三部、三百四十二卷的譯經全景，十六部立體導讀加三十九部別行，五百六十一條引文核實。',
+  scale:'53 部 · 342 卷 · 315.9 萬字',url:'https://kumarajiva-diwang.app.workbuddy.host/?sharecode=HNO2XSLN4Y'},
+ {seq:20,slug:'24-shandao',name:'善導大師淨土思想 · 五部九卷',layer:6,form:'譯注',
+  intro:'與「淨土五經一論」互為疏與經兩層，聚焦本願稱名、凡夫入報。',
+  scale:'五部九卷',url:'https://shandao-pureland-library.app.workbuddy.host/?sharecode=3AOZILDR6T'},
+
+ {seq:21,slug:'19-fuxingjue',name:'《輔行訣》研究七篇',layer:7,form:'對讀',
+  intro:'陶弘景系醫道文獻，六篇連續逼近、第七篇未竟。非佛教典籍，供跨文化對讀。',
+  scale:'七篇 · 六朝',url:'https://fuxingjue-study.app.workbuddy.host/?sharecode=MVOUYSHUSU'},
+ {seq:22,slug:'20-xiuxing',name:'修行必背經典文庫 · 佛道合集',layer:7,form:'對讀',
+  intro:'佛家十三部、道家二十三部，另附《管子》選讀，共三十七部。南懷瑾老師推薦的修行必背合集，適合誦讀與對讀。',
+  scale:'37 部 · 春秋至清',url:'https://xiuxing-jingdian.app.workbuddy.host/?sharecode=7276P3CIFZ'},
+ {seq:23,slug:'22-dharma-treasury',name:'佛教聖典 2027 總目',layer:7,form:'彙編',
+  intro:'八卷二十九章九十二篇的編纂總目，回應張澄基一九七五年倡議，附五百詞術語定譯表。',
+  scale:'8 卷 · 29 章 · 92 篇',st:'編纂中',url:'https://dharma-treasury-2027.app.workbuddy.host/?sharecode=CY7BZB5ACX'}
+];
+
+const LAYERS=[
+ {no:1,name:'總藏與檢索中樞',desc:'不讀內容，只負責「查得到、核得實」——所有檢索從這裡出發。'},
+ {no:2,name:'歷史主軸',desc:'沿年代建立法脈骨架，再以傳記文獻補上細節。'},
+ {no:3,name:'專經研讀',desc:'原文、今譯、研究三件套；一部經讀透，勝過泛覽十部。'},
+ {no:4,name:'修行實踐',desc:'文獻與實修互證，上溯巴利、下貫漢譯。'},
+ {no:5,name:'方法與語料',desc:'跨典的接縫處：對讀方法、語料工程與主題研究。'},
+ {no:6,name:'人物與傳承',desc:'漢傳宗派、當代居士、藏傳大師，三種傳承並列。'},
+ {no:7,name:'對讀參照',desc:'跨文化與佛道合編，不屬佛教文獻主軸，僅供對讀。'}
+];
+
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key=d=>[d.name,d.slug,d.intro,d.scale,d.form,d.st||''].join(' ').toLowerCase();
+DATA.forEach(d=>{ if(d.url) d.url=d.url.trim(); d._k=key(d); });
+
+/* ---------- 渲染 ---------- */
+function card(d){
+  const pending=!d.url;
+  return `<article class="card ${pending?'pending':''}" data-form="${esc(d.form)}" data-k="${esc(d._k)}" data-slug="${esc(d.slug)}">
+    <div class="c-top">
+      <span class="c-seq">${String(d.seq).padStart(2,'0')}</span>
+      <span class="c-tag">${esc(d.form)}</span>
+      ${d.st?`<span class="c-tag st">${esc(d.st)}</span>`:''}
+    </div>
+    <h3>${esc(d.name)}</h3>
+    <p>${esc(d.intro)}</p>
+    <div class="c-foot">
+      <span class="c-scale">${esc(d.scale)}</span>
+      ${d.url
+        ? `<a class="c-open" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" aria-label="前往 ${esc(d.name)}">前往 ↗</a><span class="ext-corner">↗</span>`
+        : `<span class="c-open">未開放</span>`}
+    </div>
+  </article>`;
+}
+function renderLayers(){
+  document.getElementById('layers').innerHTML=LAYERS.map(L=>{
+    const list=DATA.filter(d=>d.layer===L.no);
+    return `<section class="layer" id="L${L.no}">
+      <div class="ly-h">
+        <span class="ly-no">${String(L.no).padStart(2,'0')}</span>
+        <span class="ly-t"><strong>${esc(L.name)}</strong><span>${esc(L.desc)}</span></span>
+        <span class="ly-n">${list.length} 個文庫</span>
+      </div>
+      <div class="grid">${list.map(card).join('')}</div>
+    </section>`;
+  }).join('');
+}
+renderLayers();
+
+/* ---------- 統計（由資料自動計算，避免手改失準） ---------- */
+document.getElementById('stat-total').textContent=DATA.length;
+document.getElementById('stat-layers').textContent=LAYERS.length;
+document.getElementById('stat-online').textContent=DATA.filter(d=>d.url).length;
+
+/* ---------- 搜尋 ---------- */
+const q=document.getElementById('q');
+const emptyBox=document.getElementById('empty');
+let hit=0;
+function applyFilter(){
+  const v=q.value.trim().toLowerCase();
+  hit=0;
+  document.querySelectorAll('.card').forEach(c=>{
+    const ok=!v||c.dataset.k.includes(v);
+    c.style.display=ok?'':'none';
+    if(ok) hit++;
+  });
+  document.querySelectorAll('.layer').forEach(L=>{
+    const any=[...L.querySelectorAll('.card')].some(c=>c.style.display!=='none');
+    L.style.display=any?'':'none';
+  });
+  emptyBox.style.display=(v&&hit===0)?'':'none';
+  document.getElementById('paths').style.display=v?'none':'';
+}
+q.addEventListener('input',applyFilter);
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==q){ e.preventDefault(); q.focus(); q.select(); }
+  if(e.key==='Escape'&&document.activeElement===q){ q.value=''; applyFilter(); q.blur(); }
+});
+
+/* ---------- 路徑直鏈 ---------- */
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{
+  e.preventDefault();
+  const d=DATA.find(x=>x.slug===a.dataset.go);
+  if(d&&d.url) window.open(d.url,'_blank','noopener,noreferrer');
+});
+
+/* ---------- 更新日期 ---------- */
+document.getElementById('upd').textContent='資料更新 '+new Date().toLocaleDateString('zh-Hant-TW');
+</script>
+</body>
+</html>
