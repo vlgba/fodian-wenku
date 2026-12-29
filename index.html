@@ -155,12 +155,12 @@ footer .sig{margin-top:22px;padding-top:14px;border-top:1px solid var(--line-2);
       <h1>佛典文庫</h1>
       <span class="en">A Reader's Map to the Buddhist Canon</span>
     </div>
-    <p class="lead">從一部經、一位祖師，到整套大藏。<b>七層架構、二十六個專題文庫</b>，依源流與讀法排列。
+    <p class="lead">從一部經、一位祖師，到整套大藏。<b>七層架構、三十三個專題文庫</b>，依源流與讀法排列。
       想查經、想讀史、想找一門具體的修行方法，都能在這裡找到入口——點開即讀。</p>
     <ul class="stats">
-      <li><b id="stat-total">26</b><span>專題文庫</span></li>
+      <li><b id="stat-total">33</b><span>專題文庫</span></li>
       <li><b id="stat-layers">7</b><span>層架構</span></li>
-      <li><b id="stat-online">26</b><span>處可線上閱讀</span></li>
+      <li><b id="stat-online">33</b><span>處可線上閱讀</span></li>
     </ul>
   </div>
 </header>
@@ -248,14 +248,14 @@ footer .sig{margin-top:22px;padding-top:14px;border-top:1px solid var(--line-2);
       </div>
     </div>
     <div class="sig">
-      <span>佛典文庫 · 導覽　七層架構 / 二十六專題文庫</span>
+      <span>佛典文庫 · 導覽　七層架構 / 三十三專題文庫</span>
       <span id="upd">資料更新 —</span>
     </div>
   </div>
 </footer>
 
 <script>
-/* ============ 資料：由 sites.csv 25 站整理，另納入 fodian 深度研究 1 站，文案改寫為讀者視角 ============ */
+/* ============ 資料：由 sites.csv 25 站整理，另納入 fodian 深度研究與後續專題共 8 站，文案改寫為讀者視角 ============ */
 const DATA=[
  {seq:1,slug:'01-tripitaka',name:'漢文大藏經 CBETA × FoJin 跨藏',layer:1,form:'底座',
   intro:'以 CBETA 與 FoJin 跨藏語料為底，全文可逐字檢索、URN 核驗，附七十四萬條名相辭典。想查一部經、一個詞，從這裡開始。',
@@ -267,6 +267,12 @@ const DATA=[
  {seq:3,slug:'03-history',name:'佛教歷史與典籍 · 系統深入學習',layer:2,form:'譯注',
   intro:'九大模塊、三條軌道，循歷史軸線讀原典；附二十七部授課講義、一百三十一條三語術語與五期年表。',
   scale:'9 模塊 · 39 段原典 · 46 萬字',url:'https://buddhist-history-canon.app.workbuddy.host/?sharecode=2ABWEYCTNO'},
+ {seq:27,slug:'27-kansai-tang',name:'在關西找尋大唐遺蹤',layer:2,form:'文獻',
+  intro:'一千三百年前，遣唐使的船隊自難波津出海，逆著季風西行，把一個盛世帶過了海；三百年後，其遺蹤散落在關西的都城、寺院與山河之間。',
+  scale:'遣唐使 · 關西都城、寺院與山河',url:'https://a9fae886e639cdea9.app.workbuddy.host/?sharecode=3XNSXUIZAI'},
+ {seq:30,slug:'30-cba-archive',name:'中國佛教協會刊物文獻庫 · 繁體典藏',layer:2,form:'文獻',
+  intro:'法音・現代佛學兩大刊物，以繁體典藏，留存當代佛教的文獻與思潮。',
+  scale:'法音 · 現代佛學 · 繁體典藏',url:'https://fayin-dharma-archive.app.workbuddy.host/?sharecode=WCZVMN7KHK'},
 
  {seq:4,slug:'04-chan-shu',name:'漢晉禪數九經',layer:3,form:'譯注',
   intro:'聚焦二至五世紀的禪法源流，九部經典逐部解讀，看中國早期禪法三百年如何展開。',
@@ -289,6 +295,18 @@ const DATA=[
  {seq:24,slug:'pureland-library',name:'漢文大藏經 · 淨土宗部文獻系統庫',layer:3,form:'文獻',
   intro:'淨土宗部文獻的總庫，與「淨土五經一論」互為總庫與選本；收錄篇目規模仍在核對。',
   scale:'篇目規模待核',st:'核對中',url:'https://pureland-library.app.workbuddy.host/?sharecode=4FCFIQSQOB'},
+ {seq:28,slug:'28-padmasambhava',name:'蓮師教言三部曲 · 伏藏文獻研讀庫',layer:3,form:'文獻',
+  intro:'輯錄《空行法教》《蓮師心要建言》《松嶺寶藏》三部全文、四份深度研究報告，以及名相索引與跨書檢索。',
+  scale:'三部全文 · 4 報告 · 名相索引',url:'https://padmasambhava-terms.app.workbuddy.host/?sharecode=HGSFJF3XJ2'},
+ {seq:29,slug:'29-huayan-sanbu',name:'華嚴三部對照',layer:3,form:'譯注',
+  intro:'匯集《六十華嚴》《八十華嚴》《四十華嚴》原典，現代漢語語譯，便於誦讀與研習。',
+  scale:'三部原典 · 現代漢語語譯',url:'https://huayan-sanbu.app.workbuddy.host/?sharecode=XYOAANMILF#home'},
+ {seq:31,slug:'31-cosmos-vedana',name:'佛典宇宙觀與「受」研讀集成',layer:3,form:'方法',
+  intro:'世界如何生起，眾生如何安頓——宇宙觀把心的共業、退化與外境成壞寫成宏觀歷史；「受」則是這部宏觀歷史在每一剎那身心內上演的微觀機制。',
+  scale:'宏觀宇宙 × 微觀受蘊',url:'https://buddhist-cosmos-vedana.app.workbuddy.host/?sharecode=6CWKEFDKEE'},
+ {seq:32,slug:'32-garbhadhana',name:'《入胎藏會》文獻研究',layer:3,form:'文獻',
+  intro:'自南懷瑾指導、李淑君譯著出發，以 CBETA 原典、經錄考證、機器對校與慧琳音義，逐層辨明版本、字句與義理，並與宇宙觀研讀集成對接。',
+  scale:'24 專題 · 192 核校引文 · 63 典籍',url:'https://wbapp-jkj36sue6arpm7etsriwcv.app.workbuddy.cc/index.html?sharecode=UKSCFXT4VL'},
 
  {seq:10,slug:'10-vipassana',name:'內觀禪修研究文庫',layer:4,form:'實踐',
   intro:'葛印卡十日內觀課程 D1–D11 開示二百五十九段，上溯巴利原典與《中阿含》相應經典。',
@@ -309,6 +327,9 @@ const DATA=[
  {seq:26,slug:'26-deep-research',name:'佛典文獻深度研究 · 十八報告',layer:5,form:'方法',
   intro:'從大正藏到 CBETA 選集，十八份自包含報告把「取原文、做分層、核證據」逐項走過一遍；每份皆設義理深度解讀專章，可離線逐篇閱讀。',
   scale:'18 報告 · 四組 · 自包含 HTML',url:'research/index.html'},
+ {seq:33,slug:'33-abhidharma',name:'阿毗達摩：從認知的模擬器到世界模型',layer:5,form:'方法',
+  intro:'以十四篇長文拆解阿毗達摩的六種機制、條件與代價，並回到大藏經毘曇部逐部對讀；不混語、不互證、不排級，守住文本邊界。',
+  scale:'14 篇 · 121 份原文 · 139.4 萬字',url:'https://wbapp-4subzkwk3fyg6gyomsgsch.app.workbuddy.cc/?sharecode=ODVXPLJCJD'},
 
  {seq:14,slug:'14-huayan',name:'華嚴祖師全集 · AI 輔助專題',layer:6,form:'譯注',
   intro:'五祖四十七篇、澄觀一百四十四篇，加三個專題，呈現五至九世紀華嚴法脈的映照。',
